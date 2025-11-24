@@ -61,11 +61,11 @@ source .venv/bin/activate    # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 
 3. .env anlegen (siehe Beispiel .env.example):
-HOST=kiresultdatalake.blob.core.windows.net
-PORT=22
-USER=kiresultdatalake.kiresulttaskfilesystem.kiresulttask
-PASSWORD=********
-REMOTE_DIR=.
+- HOST=kiresultdatalake.blob.core.windows.net
+- PORT=22
+- USER=kiresultdatalake.kiresulttaskfilesystem.kiresulttask
+- PASSWORD=********
+- REMOTE_DIR=.
 
 ---
 
@@ -89,6 +89,7 @@ Ohne .env/SFTP-Zugang erkennt Pipeline automatisch den Ausfall des SFTP und nutz
 1. .env ist sensibel und nicht ins Repo einchecken (steht in .gitignore).
 2. Die Währungsumrechnung ist hier statisch (aus config.py). Für produktive Szenarien sollten historische Wechselkurse nach Belegsdatum abgefragt werden.
 3. sftp_client.py nutzt AutoAddPolicy() -> für Produktivbetrieb sollte ein fester Host-Key hinterlegt werden.
+
 
 
 
