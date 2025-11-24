@@ -39,14 +39,14 @@ Die Pipeline verbindet sich per **SFTP** mit einem Azure-Data-Lake, lädt mehrer
 ## Projektstruktur
 
 .
-├── main.py             # Einstiegspunkt, orchestriert den Ablauf
-├── pipeline.py         # Logik für Laden, Join, Bereinigung und Aggregationen
-├── sftp_client.py      # SFTP-Client 
-├── config.py           # Konfiguration (lädt .env, Konstanten)
-├── .env                # Zugangsdaten (NICHT einchecken, siehe .gitignore)
-├── requirements.txt    # Python-Abhängigkeiten
-├── .gitignore
-└── out/                # Ergebnisdateien (wird automatisch erstellt)
+- main.py             # Einstiegspunkt, orchestriert den Ablauf
+- pipeline.py         # Logik für Laden, Join, Bereinigung und Aggregationen
+- sftp_client.py      # SFTP-Client 
+- config.py           # Konfiguration (lädt .env, Konstanten)
+- .env                # Zugangsdaten (NICHT einchecken, siehe .gitignore)
+- requirements.txt    # Python-Abhängigkeiten
+- .gitignore
+- out/                # Ergebnisdateien (wird automatisch erstellt)
 
 ---
 
@@ -89,5 +89,6 @@ Ohne .env/SFTP-Zugang erkennt Pipeline automatisch den Ausfall des SFTP und nutz
 1. .env ist sensibel und nicht ins Repo einchecken (steht in .gitignore).
 2. Die Währungsumrechnung ist hier statisch (aus config.py). Für produktive Szenarien sollten historische Wechselkurse nach Belegsdatum abgefragt werden.
 3. sftp_client.py nutzt AutoAddPolicy() -> für Produktivbetrieb sollte ein fester Host-Key hinterlegt werden.
+
 
 
